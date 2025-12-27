@@ -1,7 +1,12 @@
+import torch
 from transformers import pipeline
 
+# Check if your Mac's GPU is available
+device = "mps" if torch.backends.mps.is_available() else "cpu"
+print(f"Using device: {device}")
+
 # Pipeline is High-Level API for various NLP tasks
-summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6", device=0)
+summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6", device=device)
 
 text = """
 Amazon announced Friday evening that it has hired Covariant’s founders  Pieter Abbeel, Peter Chen, and Rocky Duan  along with “about a quarter” of the startup’s employees. It’s also signed a non-exclusive license to use Covariant’s robotic foundation models.
